@@ -47,6 +47,7 @@
             pricesLNR: [],
             pricesPrecision: parseInt(getUrlParam('pricesPrecision', 2)),
             volumes: [],
+            takerDeltas: [],
             opensU: [],
             opensULNR: [],
             ratios: [],
@@ -273,6 +274,7 @@
                     dataContext.prices.push([item[0], parseFloat(item[1]), 
                         parseFloat(item[2]), parseFloat(item[3]), parseFloat(item[4])]);
                     dataContext.volumes.push([item[0], parseFloat(item[5])]);
+                    dataContext.takerDeltas.push([item[0], toPrecision(parseFloat(item[9]) * 2 - parseFloat(item[5]), 2)]);
                 });
         }
 
